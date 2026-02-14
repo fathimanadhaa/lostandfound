@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost Item Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff6a00, #ee0979, #00c6ff, #0072ff);
+            background-size: 400% 400%;
+            animation: bgMove 12s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 400px;
+            padding: 35px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #ffffff;
+        }
+
+        /* Custom file input */
+        input[type="file"] {
+            background: white;
+            color: black;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #00f2fe, #ff00cc);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>📌 Report Lost Item</h2>
+
+        <form enctype="multipart/form-data">
+
+            <!-- Item Name -->
+            <label>Item Name:</label>
+            <input type="text" name="itemName" required>
+
+            <!-- Location -->
+            <label>Lost Location:</label>
+            <input type="text" name="location" required>
+
+            <!-- Contact Info -->
+            <label>Contact Information:</label>
+            <input type="text" name="contact" required>
+
+            <!-- Secret Detail -->
+            <label>Secret Detail (Only you know):</label>
+            <input type="text" name="secretDetail" required>
+
+            <!-- Image Upload -->
+            <label>Upload Image of Lost/Found Item:</label>
+            <input type="file" name="itemImage" accept="image/*" required>
+
+            <!-- Submit -->
+            <button type="submit">Submit Lost Item</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

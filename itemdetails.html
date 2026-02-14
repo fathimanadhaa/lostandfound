@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Item</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff512f, #dd2476, #24c6dc, #514a9d);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 420px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            color: white;
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            box-shadow: 0 0 10px #ffffff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        hr {
+            margin: 25px 0;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        #itemDetails {
+            display: none;
+            text-align: left;
+            background: rgba(0,0,0,0.25);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        #itemDetails h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #itemDetails p {
+            margin-bottom: 10px;
+        }
+
+        .claim-btn {
+            margin-top: 15px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            color: black;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🔍 Search Lost / Found Item</h2>
+
+        <label>Search Item Name</label>
+        <input type="text" id="searchInput" placeholder="Enter item name...">
+
+        <label>Select Type</label>
+        <select id="itemType">
+            <option value="">Select</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+
+        <button onclick="showItem()">Search</button>
+
+        <hr>
+
+        <div id="itemDetails">
+            <h3>📦 Item Details</h3>
+
+            <p><strong>Item Name:</strong> <span id="itemName"></span></p>
+            <p><strong>Type:</strong> <span id="type"></span></p>
+            <p><strong>Location:</strong> <span id="location"></span></p>
+
+            <button class="claim-btn">This Is Mine</button>
+        </div>
+    </div>
+
+    <script>
+        function showItem() {
+            const search = document.getElementById("searchInput").value;
+            const type = document.getElementById("itemType").value;
+
+            if (search === "" || type === "") {
+                return;
+            }
+
+            document.getElementById("itemDetails").style.display = "block";
+
+            document.getElementById("itemName").innerText = search;
+            document.getElementById("type").innerText = type;
+            document.getElementById("location").innerText = "Location will appear here";
+        }
+    </script>
+
+</body>
+</html>

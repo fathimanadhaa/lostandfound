@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homepage</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #667eea, #764ba2, #24c6dc, #514a9d);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: white;
+      text-align: center;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      padding: 40px 20px 10px 20px;
+    }
+
+    .center-img {
+      display: block;
+      margin: 0 auto;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transition: 0.4s ease;
+    }
+
+    .center-img:hover {
+      transform: scale(1.05);
+    }
+
+    .hero {
+      padding: 40px 20px;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .hero button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      color: black;
+      transition: 0.3s ease;
+    }
+
+    .hero button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .Describe {
+      margin: 50px auto;
+      width: 80%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .Describe h3 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .Describe p {
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .Describe {
+        width: 90%;
+      }
+
+      .center-img {
+        width: 250px;
+        height: 250px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="Lo.png" class="center-img" height="400" width="400">
+  </div>
+
+  <section class="hero">
+    <h2>Lost or Found something?<br>We help you find it.</h2>
+    <p style="color: rgb(115, 187, 229);">Your one-stop solution for lost&found items.</p>
+    <button>Get Started</button>
+  </section>
+
+  <section class="Describe">
+    <div class="Describe">
+      <h3>Description</h3>
+      <p>The Lost and Found project is designed to help people report lost items and return found items easily. Users can submit details such as item name, description, location, and date. The system stores this information so others can search and match lost items with found ones. It helps reduce loss, saves time, and connects people honestly.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 My Website. All rights reserved.
+  </footer>
+
+</body>
+</html>

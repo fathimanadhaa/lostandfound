@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff6a00, #ee0979, #00c6ff, #0072ff);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 380px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            color: white;
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h3 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        label {
+            font-size: 15px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #00f2fe;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        #result {
+            margin-top: 18px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        #contact {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #ffffcc;
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                width: 90%;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h3>🔐 Claim Verification</h3>
+
+        <label>Enter Secret Detail</label>
+        <input type="text" id="userSecret" placeholder="Enter secret...">
+
+        <button onclick="verifyClaim()">Verify</button>
+
+        <p id="result"></p>
+        <p id="contact"></p>
+    </div>
+
+    <script>
+        const storedSecret = document.createElement("input");
+        storedSecret.value = "";
+
+        const storedContact = document.createElement("input");
+        storedContact.value = "";
+
+        function verifyClaim() {
+            const userInput = document.getElementById("userSecret").value;
+
+            if (userInput === storedSecret.value && userInput !== "") {
+                document.getElementById("result").innerText = "✅ Claim Verified Successfully!";
+                document.getElementById("contact").innerText = "📞 Contact: " + storedContact.value;
+                document.getElementById("result").style.color = "#00ffcc";
+            } else {
+                document.getElementById("result").innerText = "❌ Invalid Secret Detail!";
+                document.getElementById("contact").innerText = "";
+                document.getElementById("result").style.color = "#ff4d4d";
+            }
+        }
+    </script>
+
+</body>
+</html>
